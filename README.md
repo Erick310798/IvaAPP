@@ -1,6 +1,6 @@
 # Calculadora de IVA y renta
 
-App de Android para calcular el IVA de El Salvador (13%) y el total de un alquiler o pago con renta incluida. Tiene un diseño tipo *liquid glass* sobre una foto de atardecer.
+App de Android para calcular el IVA de El Salvador (13%) y el total de un alquiler o pago con renta incluida. Tiene un diseño tipo *liquid glass* sobre un fondo verde de puntos.
 
 | Básico | Avanzado | Alquiler |
 |---|---|---|
@@ -11,7 +11,8 @@ App de Android para calcular el IVA de El Salvador (13%) y el total de un alquil
 - **Básico:** escribe el monto base, el IVA o el total y se completan los otros dos.
 - **Avanzado:** suma varios productos. Calcula el precio por unidad o el subtotal que falte, con precios que incluyan o no el IVA.
 - **Alquiler:** calcula el total a partir del monto por día y los días. La renta y el IVA se activan por separado.
-- Los tres modos muestran el total en letras y la fecha.
+- El total, en números y en letras, queda siempre visible abajo.
+- **Copiar** y **Compartir** envían el resultado con su detalle y la fecha.
 
 ## Cómo se calcula
 
@@ -44,6 +45,10 @@ Abre la carpeta en Android Studio y ejecuta el módulo `app`, o desde una termin
 ```
 
 Está hecha con Kotlin y Jetpack Compose. Los cálculos están en `app/src/main/java/com/mn23/ivaapp/calc` y la interfaz en `app/src/main/java/com/mn23/ivaapp/ui`.
+
+## Créditos
+
+Los títulos usan la letra [Fredoka](https://github.com/hafontia/Fredoka-One), © 2016 The Fredoka Project Authors, con licencia [SIL Open Font License 1.1](https://openfontlicense.org).
 
 ## Ramas
 
