@@ -5,20 +5,23 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M43,38h22a16,16 0,0 1,0 32h-22a16,16 0,0 1,0 -32z"
+        android:pathData="M44.5,28.5h19a8,8 0,0 1,8 8v33a8,8 0,0 1,-8 8h-19a8,8 0,0 1,-8 -8v-33a8,8 0,0 1,8 -8z"
         android:strokeWidth="3"
         android:strokeColor="#FFFFFFFF" />
     <path
-        android:pathData="M61.5,44.5L46.5,63.5"
-        android:strokeWidth="4"
+        android:pathData="M58.65,35.11L49.35,46.89"
+        android:strokeWidth="2.6"
         android:strokeColor="#FFFFFFFF"
         android:strokeLineCap="round" />
     <path
-        android:pathData="M42.7,48a4,4 0,1 0,8 0a4,4 0,1 0,-8 0z"
-        android:strokeWidth="4"
+        android:pathData="M46.99,37.28a2.48,2.48 0,1 0,4.96 0a2.48,2.48 0,1 0,-4.96 0z"
+        android:strokeWidth="2.6"
         android:strokeColor="#FFFFFFFF" />
     <path
-        android:pathData="M57.3,60a4,4 0,1 0,8 0a4,4 0,1 0,-8 0z"
-        android:strokeWidth="4"
+        android:pathData="M56.05,44.72a2.48,2.48 0,1 0,4.96 0a2.48,2.48 0,1 0,-4.96 0z"
+        android:strokeWidth="2.6"
         android:strokeColor="#FFFFFFFF" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M42.4,55h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4zM52.4,55h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4zM62.4,55h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4zM42.4,64h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4zM52.4,64h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4zM62.4,64h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4z" />
 </vector>

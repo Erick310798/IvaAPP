@@ -1,44 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Píldora de vidrio -->
+    <!-- Cuerpo de la calculadora -->
     <path
-        android:fillColor="#70101820"
-        android:pathData="M43,38h22a16,16 0,0 1,0 32h-22a16,16 0,0 1,0 -32z" />
+        android:fillColor="#FFD98F45"
+        android:pathData="M44,31h20a9,9 0,0 1,9 9v32a9,9 0,0 1,-9 9h-20a9,9 0,0 1,-9 -9v-32a9,9 0,0 1,9 -9z" />
     <path
-        android:pathData="M43,38h22a16,16 0,0 1,0 32h-22a16,16 0,0 1,0 -32z"
-        android:strokeWidth="1.4">
-        <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="28" android:startY="36" android:endX="80" android:endY="72">
-                <item android:offset="0" android:color="#4DFFFFFF" />
-                <item android:offset="0.5" android:color="#14FFFFFF" />
-                <item android:offset="1" android:color="#2EFFFFFF" />
-            </gradient>
-        </aapt:attr>
-        <aapt:attr name="android:strokeColor">
-            <gradient android:type="linear" android:startX="28" android:startY="36" android:endX="80" android:endY="72">
-                <item android:offset="0" android:color="#F2FFFFFF" />
-                <item android:offset="0.5" android:color="#40FFFFFF" />
-                <item android:offset="1" android:color="#BFFFFFFF" />
-            </gradient>
-        </aapt:attr>
-    </path>
-    <!-- Porcentaje -->
+        android:fillColor="#FFFFC37A"
+        android:pathData="M44,27h20a9,9 0,0 1,9 9v32a9,9 0,0 1,-9 9h-20a9,9 0,0 1,-9 -9v-32a9,9 0,0 1,9 -9z" />
+    <!-- Pantalla -->
     <path
-        android:pathData="M61.5,44.5L46.5,63.5"
-        android:strokeWidth="4"
+        android:fillColor="#FF08403F"
+        android:pathData="M45,32h18a5,5 0,0 1,5 5v8a5,5 0,0 1,-5 5h-18a5,5 0,0 1,-5 -5v-8a5,5 0,0 1,5 -5z" />
+    <path
+        android:pathData="M57.9,36.06L50.1,45.94"
+        android:strokeWidth="2.4"
         android:strokeColor="#FFFFFFFF"
         android:strokeLineCap="round" />
     <path
-        android:pathData="M42.7,48a4,4 0,1 0,8 0a4,4 0,1 0,-8 0z"
-        android:strokeWidth="4"
+        android:pathData="M48.12,37.88a2.08,2.08 0,1 0,4.16 0a2.08,2.08 0,1 0,-4.16 0z"
+        android:strokeWidth="2.4"
         android:strokeColor="#FFFFFFFF" />
     <path
-        android:pathData="M57.3,60a4,4 0,1 0,8 0a4,4 0,1 0,-8 0z"
-        android:strokeWidth="4"
+        android:pathData="M55.72,44.12a2.08,2.08 0,1 0,4.16 0a2.08,2.08 0,1 0,-4.16 0z"
+        android:strokeWidth="2.4"
         android:strokeColor="#FFFFFFFF" />
+    <!-- Teclas -->
+    <path
+        android:fillColor="#FFFFF6E6"
+        android:pathData="M42.4,55h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4zM52.4,55h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4zM62.4,55h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4zM42.4,64h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4zM52.4,64h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4z" />
+    <path
+        android:fillColor="#FF08403F"
+        android:pathData="M62.4,64h3.2a2.4,2.4 0,0 1,2.4 2.4v1.7a2.4,2.4 0,0 1,-2.4 2.4h-3.2a2.4,2.4 0,0 1,-2.4 -2.4v-1.7a2.4,2.4 0,0 1,2.4 -2.4z" />
 </vector>
