@@ -4,7 +4,7 @@ App de Android para calcular el IVA de El Salvador (13%) y el total de un alquil
 
 | Básico | Avanzado | Alquiler |
 |---|---|---|
-| ![Modo Básico](docs/basico.png) | ![Modo Avanzado](docs/avanzado.png) | ![Modo Alquiler](docs/alquiler.png) |
+| ![Modo Básico](docs/basico-v1.2.png) | ![Modo Avanzado](docs/avanzado-v1.2.png) | ![Modo Alquiler](docs/alquiler-v1.2.png) |
 
 ## Funciones
 
