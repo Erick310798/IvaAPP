@@ -52,11 +52,14 @@ class CalculatorViewModel : ViewModel() {
     private var nextId = 1L
     val items = mutableStateListOf(LineItem(id = 0))
     var pricesIncludeIva by mutableStateOf(true)
-    var showDescriptions by mutableStateOf(false)
+
+    /** Producto abierto para editarlo; los demás se muestran en una línea. */
+    var openItemId by mutableStateOf<Long?>(0L)
     val invoice: IvaBreakdown
         get() = invoiceTotals(items.mapNotNull { it.total.toAmountOrNull() }, pricesIncludeIva)
 
     fun addItem() {
+        openItemId = nextId
         items.add(LineItem(id = nextId++))
     }
 
@@ -88,10 +91,24 @@ class CalculatorViewModel : ViewModel() {
             withIva = withIva,
         )
 
+    fun changeDays(delta: Int) {
+        rentDays = (rentalResult.days + delta).coerceIn(1, MAX_DAYS).toString()
+    }
+
     fun clearRental() {
         rentAmount = ""
         rentDays = ""
         withRenta = true
         withIva = true
+    }
+
+    fun clearCurrent() = when (mode) {
+        Mode.Basic -> clearBasic()
+        Mode.Advanced -> clearItems()
+        Mode.Rental -> clearRental()
+    }
+
+    private companion object {
+        const val MAX_DAYS = 9999
     }
 }

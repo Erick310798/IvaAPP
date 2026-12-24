@@ -1,12 +1,11 @@
 package com.mn23.ivaapp.ui
 
-import android.graphics.Bitmap
 import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
 import android.graphics.Shader
 import android.os.Build
 import androidx.annotation.RequiresApi
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -24,76 +23,99 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.ImageShader
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.asComposeRenderEffect
-import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import kotlin.math.max
-import kotlin.math.roundToInt
 
-/** Imagen de fondo que los vidrios vuelven a dibujar, desenfocada y refractada. */
-private class Backdrop(val image: ImageBitmap, val rootSize: IntSize)
+val Background = Color(0xFF08403F)
+private val DotColor = Color(0x4D9FE3CF)
 
-private val LocalBackdrop = staticCompositionLocalOf<Backdrop> { error("Falta GlassBackdrop") }
+/** Fondo de puntos que los vidrios vuelven a dibujar, desenfocado y refractado. */
+private val LocalBackdrop = staticCompositionLocalOf<Brush> { error("Falta GlassBackdrop") }
 
-/** Debe ocupar toda la ventana: los vidrios se alinean con la imagen usando su posición en la raíz. */
+/** Debe ocupar toda la ventana: los vidrios se alinean con los puntos usando su posición en la raíz. */
 @Composable
-fun GlassBackdrop(image: ImageBitmap, content: @Composable BoxScope.() -> Unit) {
-    var size by remember { mutableStateOf(IntSize.Zero) }
-    // Sin RenderEffect (Android 11 o anterior), una copia diminuta ampliada hace de desenfoque.
-    val glassImage = remember(image) {
-        if (Build.VERSION.SDK_INT >= 31) image
-        else Bitmap.createScaledBitmap(image.asAndroidBitmap(), 36, 62, true).asImageBitmap()
+fun GlassBackdrop(content: @Composable BoxScope.() -> Unit) {
+    val density = LocalDensity.current
+    val dots = remember(density) { dotPattern(density) }
+    CompositionLocalProvider(LocalBackdrop provides dots) {
+        Box(Modifier.fillMaxSize().background(Background), content = content)
     }
-    Box(Modifier.fillMaxSize().onSizeChanged { size = it }) {
-        Image(image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        CompositionLocalProvider(LocalBackdrop provides Backdrop(glassImage, size)) { content() }
+}
+
+/** Dibuja el fondo de puntos en la capa que luego se ve a través de los vidrios flotantes. */
+@Composable
+fun Modifier.dottedBackground(): Modifier = background(LocalBackdrop.current)
+
+private fun dotPattern(density: Density): Brush = with(density) {
+    val step = 26.dp.roundToPx()
+    val tile = ImageBitmap(step, step)
+    Canvas(tile).apply {
+        drawRect(Rect(0f, 0f, step.toFloat(), step.toFloat()), Paint().apply { color = Background })
+        drawCircle(Offset(step / 2f, step / 2f), 1.2.dp.toPx(), Paint().apply { color = DotColor })
     }
+    ShaderBrush(ImageShader(tile, TileMode.Repeated, TileMode.Repeated))
 }
 
 /**
  * Superficie de vidrio líquido: desenfoca el fondo, lo refracta cerca del borde y añade un brillo.
  * La refracción requiere Android 13; en 12 queda solo el desenfoque.
+ *
+ * [behind] es la capa con lo que hay detrás de un vidrio flotante; sin ella se usa el fondo de puntos.
  */
 @Composable
 fun Glass(
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 28.dp,
-    blur: Dp = 10.dp,
-    tint: Color = Color(0x59101820),
+    blur: Dp = 2.dp,
+    tint: Brush = CardTint,
+    rim: Brush = RimBrush,
+    rimWidth: Dp = 1.dp,
+    behind: GraphicsLayer? = null,
     content: @Composable BoxScope.() -> Unit = {},
 ) {
     val shape = RoundedCornerShape(cornerRadius)
     Box(modifier.clip(shape)) {
-        GlassLayer(Modifier.matchParentSize(), cornerRadius, blur)
-        Box(Modifier.matchParentSize().drawBehind { drawRect(tint) }.border(1.dp, RimBrush, shape))
+        GlassLayer(Modifier.matchParentSize(), cornerRadius, blur, behind)
+        Box(Modifier.matchParentSize().background(tint).border(rimWidth, rim, shape))
         content()
     }
 }
 
+private val CardTint = Brush.linearGradient(
+    0f to Color.White.copy(alpha = .16f),
+    .45f to Color.White.copy(alpha = .07f),
+    1f to Color.White.copy(alpha = .11f),
+)
+
 private val RimBrush = Brush.linearGradient(
     0f to Color.White.copy(alpha = .60f),
-    .35f to Color.White.copy(alpha = .12f),
-    .65f to Color.White.copy(alpha = .08f),
+    .35f to Color.White.copy(alpha = .20f),
+    .65f to Color.White.copy(alpha = .14f),
     1f to Color.White.copy(alpha = .38f),
 )
 
 @Composable
-private fun GlassLayer(modifier: Modifier, cornerRadius: Dp, blur: Dp) {
+private fun GlassLayer(modifier: Modifier, cornerRadius: Dp, blur: Dp, behind: GraphicsLayer?) {
     val backdrop = LocalBackdrop.current
     val density = LocalDensity.current
     var position by remember { mutableStateOf(Offset.Zero) }
@@ -115,22 +137,14 @@ private fun GlassLayer(modifier: Modifier, cornerRadius: Dp, blur: Dp) {
                 clip = true
             }
             .drawBehind {
-                val root = backdrop.rootSize
-                if (root == IntSize.Zero) return@drawBehind
-                val image = backdrop.image
-                // Mismo encuadre que ContentScale.Crop en la imagen de la raíz.
-                val scale = max(root.width / image.width.toFloat(), root.height / image.height.toFloat())
-                val w = image.width * scale
-                val h = image.height * scale
-                drawImage(
-                    image = image,
-                    dstOffset = IntOffset(
-                        ((root.width - w) / 2 - position.x).roundToInt(),
-                        ((root.height - h) / 2 - position.y).roundToInt(),
-                    ),
-                    dstSize = IntSize(w.roundToInt(), h.roundToInt()),
-                    filterQuality = FilterQuality.Medium,
-                )
+                translate(-position.x, -position.y) {
+                    // Sin desenfoque (Android 11 o anterior), el contenido de atrás estorbaría al texto.
+                    if (behind != null && Build.VERSION.SDK_INT >= 31) {
+                        drawLayer(behind)
+                    } else {
+                        drawRect(backdrop, topLeft = position, size = this@drawBehind.size)
+                    }
+                }
             },
     )
 }
